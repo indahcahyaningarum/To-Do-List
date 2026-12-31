@@ -17,6 +17,7 @@ function perbaruiInfoJumlah() {
 }
 
 function tambahTugas() {
+  // Gunakan trim() agar input yang hanya berisi spasi tidak ikut ditambahkan ke daftar
   const teks = input.value.trim();
   if (teks === "") return;
 
@@ -41,6 +42,7 @@ function tambahTugas() {
     perbaruiInfoJumlah();
   });
 
+  // Abaikan klik langsung pada checkbox agar status selesai tidak ter-toggle dua kali
   li.addEventListener("click", (event) => {
     if (event.target === checkbox) return;
     checkbox.checked = !checkbox.checked;
@@ -48,6 +50,7 @@ function tambahTugas() {
     perbaruiInfoJumlah();
   });
 
+  // Hentikan event bubbling agar klik tombol Hapus tidak memicu event klik pada elemen li
   tombolHapus.addEventListener("click", (event) => {
     event.stopPropagation();
     li.remove();
@@ -60,6 +63,8 @@ function tambahTugas() {
   daftar.appendChild(li);
 
   input.value = "";
+  // Kembalikan fokus ke input agar pengguna bisa langsung mengetik tugas berikutnya tanpa klik ulang
+  input.focus();
   input.focus();
   perbaruiInfoJumlah();
 }
